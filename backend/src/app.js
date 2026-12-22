@@ -49,8 +49,6 @@ const aiRateLimiter = rateLimit({
 
 
 app.use("/api/users", userRoutes);
-
-
 app.use("/api/ai", aiRateLimiter, aiRoutes);
 
 

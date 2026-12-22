@@ -10,7 +10,8 @@
 [![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://mongodb.com)
-[![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render&logoColor=white)](https://codelens-1-e0t1.onrender.com/)
+[![Backend on Render](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render&logoColor=white)](https://codelens-1-e0t1.onrender.com/)
+[![Frontend on Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?logo=vercel&logoColor=white)](https://codelens-1-e0t1.onrender.com/)
 
 **[Live Demo →](https://codelens-1-e0t1.onrender.com/)**
 
@@ -126,7 +127,9 @@ App runs at `http://localhost:5173`
 
 ---
 
-## Deployment (Render)
+## Deployment
+
+### Backend (Render)
 
 1. Create a **Web Service** on [Render](https://render.com)
 2. Connect your GitHub repository
@@ -141,6 +144,18 @@ NODE_ENV=production
 ```
 
 4. Deploy — no `.env` file needed on Render
+
+### Frontend (Vercel)
+
+1. Import your repository on [Vercel](https://vercel.com)
+2. Set the root directory to `Frontend`
+3. Add the following environment variable:
+
+```
+VITE_API_URL=your_render_backend_url
+```
+
+4. Deploy
 
 ---
 
