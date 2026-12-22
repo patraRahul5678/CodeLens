@@ -46,6 +46,10 @@ const aiRateLimiter = rateLimit({
 app.use("/api/users", userRoutes);
 app.use("/api/ai", aiRateLimiter, aiRoutes);
 
+app.get("/", (req, res) => {
+  res.json({ status: "ok", message: "CodeLens API is running" });
+});
+
 
 
 connectDB();
