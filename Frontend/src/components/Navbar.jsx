@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
-import { LogOutIcon, MenuIcon, Shield, XIcon } from "lucide-react";
+import { LogOutIcon, MenuIcon, XIcon } from "lucide-react";
 import useLogout from "../hooks/useLogout";
 import { Menu, X } from "lucide-react";
 
@@ -15,7 +15,7 @@ const Navbar = () => {
 
       {/* LOGO */}
       <Link to="/" className="flex items-center gap-2">
-        <Shield className="size-7 text-cyan-400" />
+        <img src="/logo.png" alt="CodeLens" className="size-7" />
         <span className="text-xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">
           CodeLens
         </span>

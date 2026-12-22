@@ -1,5 +1,5 @@
 import React from "react";
-import { ShipWheelIcon, BrainCircuitIcon, Code2Icon, UsersIcon, ArrowLeft, Shield } from "lucide-react";
+import { ShipWheelIcon, BrainCircuitIcon, Code2Icon, UsersIcon, ArrowLeft } from "lucide-react";
 import { Link } from "react-router";
 import Navbar from "../components/Navbar";
 
@@ -16,7 +16,7 @@ const AboutPage = () => {
      
           <div className="text-center space-y-4">
             <div className="flex justify-center items-center gap-3">
-              <Shield className="sm:size-10 size-7 text-cyan-400" />
+              <img src="/logo.png" alt="CodeLens" className="sm:size-10 size-7" />
               <h1 className="sm:text-4xl text-3xl font-bold font-mono bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">
                 About CodeLens AI
               </h1>

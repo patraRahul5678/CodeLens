@@ -1,47 +1,54 @@
-# CodeLens – AI Code Reviewer 🚀
+<div align="center">
 
-CodeLens is a full-stack **AI-powered code review platform** that helps developers analyze, review, and improve their code using **Google Gemini**. It features secure backend-only AI access, per-user rate limiting, and a clean deployment workflow.
+<img src="./Frontend/public/logo.png" alt="CodeLens Shield" height="60"/>
 
----
+# CodeLens
 
-## 🚀 Live Demo
+### AI-Powered Code Review Platform
 
-👉 [Visit CodeLens Live](https://codelens-1-e0t1.onrender.com/)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://mongodb.com)
+[![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?logo=render&logoColor=white)](https://codelens-1-e0t1.onrender.com/)
 
-## ✨ Features
+**[Live Demo →](https://codelens-1-e0t1.onrender.com/)**
 
-* 🤖 **AI Code Review** using Google Gemini
-* 🔐 **Secure API Key Handling** (never exposed to frontend)
-* ⏱ **Rate Limiting** to prevent abuse
-* 👤 **User Authentication** (JWT / cookies)
-* 🌐 **CORS-safe frontend–backend communication**
-* ☁️ **Production-ready deployment on Render**
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-
-* React + Vite
-* Tailwind CSS
-* Axios / Fetch API
-
-### Backend
-
-* Node.js
-* Express.js
-* MongoDB + Mongoose
-* Google Gemini SDK
-* express-rate-limit
+</div>
 
 ---
 
-## 📁 Project Structure
+## Overview
+
+CodeLens is a full-stack AI-powered code review platform that helps developers analyze, review, and improve their code using **Google Gemini**. The API key is handled exclusively on the backend — never exposed to the client.
+
+---
+
+## Features
+
+| Feature | Description |
+|---|---|
+| 🤖 AI Code Review | Powered by Google Gemini |
+| 🔐 Secure API Handling | Key never leaves the backend |
+| ⏱ Rate Limiting | 10 requests/min per user |
+| 👤 Authentication | JWT-based with HTTP-only cookies |
+| 🌐 CORS Protection | Strict origin allowlist |
+| ☁️ Cloud Deployment | Production-ready on Render |
+
+---
+
+## Tech Stack
+
+**Frontend** — React 18, Vite, Tailwind CSS, Axios
+
+**Backend** — Node.js, Express.js, MongoDB + Mongoose, Google Gemini SDK, express-rate-limit
+
+---
+
+## Project Structure
 
 ```
-coderee/
-│
+CodeLens/
 ├── backend/
 │   ├── src/
 │   │   ├── config/
@@ -51,135 +58,133 @@ coderee/
 │   │   ├── routes/
 │   │   ├── services/
 │   │   └── app.js
-│   ├── .env            # ignored by git
+│   ├── .env.example
 │   ├── .gitignore
-│   ├── package.json
-│
-├── frontend/
+│   └── package.json
+├── Frontend/
 │   ├── src/
-│   ├── package.json
-│
+│   ├── index.html
+│   └── package.json
+├── LICENSE
 └── README.md
 ```
 
 ---
 
-## 🔐 Environment Variables
+## Getting Started
 
-### Local Development (`backend/.env`)
+### Prerequisites
+
+- Node.js 18+
+- MongoDB Atlas URI
+- Google Gemini API key
+
+### Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/rahulpatra/CodeLens.git
+cd CodeLens
+
+# Install backend dependencies
+cd backend && npm install
+
+# Install frontend dependencies
+cd ../Frontend && npm install
+```
+
+### Environment Variables
+
+Create `backend/.env` from the example:
+
+```bash
+cp backend/.env.example backend/.env
+```
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
 PORT=5000
-JWT_SECRET=your_jwt_secret_key
 NODE_ENV=development
+CLIENT_URL=http://localhost:5173
 ```
 
-> ⚠️ **Never commit `.env` to GitHub**
+> ⚠️ Never commit `.env` — it is listed in `.gitignore`
 
-A safe template is provided as `.env.example`.
-
----
-
-## 🚦 Rate Limiting (Per User)
-
-AI routes are protected using **express-rate-limit**:
-
-* ⏱ 10 AI requests per minute per user
-* 🌍 IPv4 + IPv6 safe
-* 🧠 Uses user ID when authenticated, IP as fallback
-
-This prevents abuse and protects your Gemini API quota.
-
----
-
-## ▶️ Running Locally
-
-### 1️⃣ Clone the repository
+### Running Locally
 
 ```bash
-git clone https://github.com/your-username/CodeLens.git
-cd coderee
+# Terminal 1 — Backend
+cd backend && npm run dev
+
+# Terminal 2 — Frontend
+cd Frontend && npm run dev
 ```
 
-### 2️⃣ Install dependencies
+App runs at `http://localhost:5173`
 
-```bash
-cd backend
-npm install
+---
 
-cd ../frontend
-npm install
+## Deployment (Render)
+
+1. Create a **Web Service** on [Render](https://render.com)
+2. Connect your GitHub repository
+3. Set the following environment variables in Render dashboard:
+
+```
+GEMINI_API_KEY
+MONGO_URI
+JWT_SECRET
+CLIENT_URL
+NODE_ENV=production
 ```
 
-### 3️⃣ Start the app
-
-Backend:
-
-```bash
-cd backend
-npm run dev
-```
-
-Frontend:
-
-```bash
-cd frontend
-npm run dev
-```
+4. Deploy — no `.env` file needed on Render
 
 ---
 
-## ☁️ Deployment (Render)
+## Rate Limiting
 
-### Backend
+AI routes are protected with `express-rate-limit`:
 
-1. Create a **Web Service** on Render
-2. Connect your GitHub repo
-3. Set Environment Variables:
-
-   * `GEMINI_API_KEY`
-   * `CLIENT_URL`
-4. Deploy
-
-> `.env` is **not required** on Render
+- **10 requests per minute** per authenticated user
+- Falls back to IP address for unauthenticated requests
+- IPv4 and IPv6 compatible
 
 ---
 
-## 🔒 Security Best Practices
+## Security
 
-* ✅ API key stored only in Render Environment
-* ❌ No frontend access to Gemini
-* ❌ No secrets in GitHub
-* ✅ Rate limiting enabled
-* ✅ `.env` ignored via `.gitignore`
-
----
-
-## 🧠 Common Issues
-
-### ❌ API key expired
-
-* Create a new Gemini key
-* Update it in Render → Environment
-* Redeploy the service
-
-### ❌ GitHub says "API key leaked"
-
-* Revoke the exposed key
-* Ensure `.env` is ignored
-* Never commit secrets again
+- API key stored only in server environment variables
+- No secrets committed to version control
+- JWT stored in HTTP-only cookies
+- CORS restricted to known client origins
+- Rate limiting on all AI endpoints
 
 ---
 
-## 📜 License
+## Troubleshooting
 
-MIT License
+**API key expired**
+→ Generate a new key at [Google AI Studio](https://aistudio.google.com), update it in Render → Environment, then redeploy.
+
+**GitHub secret scanning alert**
+→ Revoke the exposed key immediately, verify `.env` is in `.gitignore`, and never commit secrets.
+
+**MongoDB connection error**
+→ Whitelist your Render server IP in MongoDB Atlas → Network Access.
 
 ---
 
-## 🙌 Author
+## License
+
+Distributed under the MIT License. See [LICENSE](./LICENSE) for details.
+
+---
+
+## Author
 
 **Rahul Patra**
 
-If you found this project helpful, feel free to ⭐ the repo!
+If this project helped you, consider giving it a ⭐

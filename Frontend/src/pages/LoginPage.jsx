@@ -1,8 +1,5 @@
 import React, { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { axiosInstance } from '../lib/axios'
-import { toast } from "react-hot-toast"
-import { Shield } from 'lucide-react'
 import { Link } from 'react-router'
 
 const LoginPage = () => {
@@ -32,7 +29,7 @@ const LoginPage = () => {
         <div className="w-full lg:w-1/2 p-5 sm:p-8">
           {/* Logo */}
           <div className="mb-6 flex items-center gap-2">
-            <Shield className="size-9 text-cyan-400" />
+            <img src="/logo.png" alt="CodeLens" className="size-9" />
             <span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300 tracking-wider">
               CodeLens
             </span>
