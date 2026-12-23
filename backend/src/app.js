@@ -3,7 +3,6 @@ import cors from "cors";
 import "dotenv/config";
 import cookieParser from "cookie-parser";
 import rateLimit, { ipKeyGenerator } from "express-rate-limit";
-
 import aiRoutes from "./routes/ai-routes.js";
 import userRoutes from "./routes/userRoutes.js";
 import { connectDB } from "./config/db.js";
@@ -11,17 +10,10 @@ import { connectDB } from "./config/db.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-
-
 app.use(express.json());
 app.use(cookieParser());
 
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || "*",
-    credentials: true,
-  })
-);
+app.use(cors({ origin: process.env.FRONTEND_URL, credentials: true }));
 
 
 const aiRateLimiter = rateLimit({
