@@ -13,7 +13,7 @@
 [![Backend on Render](https://img.shields.io/badge/Backend-Render-46E3B7?logo=render&logoColor=white)](https://codelens-1-e0t1.onrender.com/)
 [![Frontend on Vercel](https://img.shields.io/badge/Frontend-Vercel-000000?logo=vercel&logoColor=white)](https://codelens-1-e0t1.onrender.com/)
 
-**[Live Demo →](https://codelens-1-e0t1.onrender.com/)**
+**[Live Demo →](https://codelens-frontend-tan.vercel.app/)**
 
 </div>
 
