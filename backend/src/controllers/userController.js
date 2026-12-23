@@ -41,12 +41,14 @@ export const signin = async (req, res) => {
             { expiresIn: "1h" }
         );
 
-       res.cookie("jwt", token, {
-            maxAge: 7 * 24 * 60 * 60 * 1000, //7 days in milliseconds
-            httpOnly: true, //cookie cannot be accessed by client side scripts(prevent XSS attacks)
-            sameSite: "strict", //cookie will only be sent in a first-party context(prevent CSRF attacks)
-            secure: process.env.NODE_ENV === "production" //cookie will only be sent over HTTPS in production
-        });
+const cookieOptions = {
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            httpOnly: true,
+            sameSite: "none",
+            secure: true,
+        };
+
+       res.cookie("jwt", token, cookieOptions);
 
         res.status(201).json({
             message: "User created successfully",
@@ -74,7 +76,7 @@ export const login = async (req, res) => {
 
         const passwordMatch = await bcrypt.compare(password, user.password);
 
-        if (passwordMatch) {
+        if (!passwordMatch) {
             return res.status(400).json({ message: "Invalid credentials" });
         }
 
@@ -84,12 +86,14 @@ export const login = async (req, res) => {
             { expiresIn: "1h" }
         );
 
-        res.cookie("jwt", token, {
-            maxAge: 7 * 24 * 60 * 60 * 1000, //7 days in milliseconds
-            httpOnly: true, //cookie cannot be accessed by client side scripts(prevent XSS attacks)
-            sameSite: "strict", //cookie will only be sent in a first-party context(prevent CSRF attacks)
-            secure: process.env.NODE_ENV === "production" //cookie will only be sent over HTTPS in production
-        });
+        const cookieOptions = {
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            httpOnly: true,
+            sameSite: "none",
+            secure: true,
+        };
+
+        res.cookie("jwt", token, cookieOptions);
 
         res.status(200).json({
             message: "Login successful",
@@ -105,8 +109,8 @@ export const login = async (req, res) => {
 export const logout = (req, res) => {
     res.clearCookie("jwt", {
         httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        sameSite: "none",
+        secure: true,
     });
 
     res.status(200).json({ message: "Logged out successfully" });
