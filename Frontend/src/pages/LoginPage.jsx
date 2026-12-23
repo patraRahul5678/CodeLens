@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { axiosInstance } from '../lib/axios'
 import { toast } from 'react-hot-toast'
+import { login } from '../lib/api'
 import { Link } from 'react-router'
 
 const LoginPage = () => {
@@ -9,10 +10,7 @@ const LoginPage = () => {
   const queryClient = useQueryClient()
 
   const { mutate: loginMutation, isPending, error } = useMutation({
-    mutationFn: async (loginData) => {
-      const res = await axiosInstance.post('/users/login', loginData)
-      return res.data
-    },
+    mutationFn: login,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["authUser"] })
       toast.success("Logged in successfully")
